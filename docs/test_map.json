@@ -1,0 +1,58 @@
+{
+	"title": "Tower Toss",
+	"sweeps": [
+		{"label": "A careful builder opens every pack with real physics, and objects stay on the pedestal (content report)", "file": "docs/tower_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "a careful builder opens every pack"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Flick strength scales consistently across screen sizes.",
+			"how": "A drag is converted to world units (the view always shows the same 540 units across), then clamped and turned into a launch velocity. The same flick, as a share of the screen's width, gives exactly the same velocity on 320 to 1290 px wide screens. The dotted aim arc is the real ballistic flight: it passes through the point the throw lands on.",
+			"tests": ["test_tower.gd::test_t01_flick_strength_is_the_same_on_every_screen"],
+			"bot": ["picking the second offer puts it on the pad"]},
+		{"id": "T02", "text": "New object spawns only after settle.",
+			"how": "After a throw, the settle judge waits at least 0.8 s and then until every object has been calm for 0.5 s (or 4 s pass). Until then the arena refuses a new object on the pad, and picking an offer does nothing. Only then is the turn scored and the next object brought out.",
+			"tests": ["test_tower.gd::test_t02_settle_judge", "test_tower.gd::test_t02_a_new_object_only_after_settling"],
+			"bot": ["nothing new on the pad while it settles (T02)", "then the next object appears"]},
+		{"id": "T03", "text": "Objects stay in collision layer.",
+			"how": "An object waiting on the pad is frozen and collides with nothing (it can't nudge the tower). Once thrown it is on the objects layer, colliding with the pedestal and every object, with continuous collision so it can't tunnel, and it stays there throw after throw.",
+			"tests": ["test_tower.gd::test_t03_objects_stay_in_their_collision_layer", "test_tower.gd::test_shapes_match_collision"],
+			"bot": ["every thrown object is on the objects layer (T03)"]},
+		{"id": "T04", "text": "Pause/restart cleans rigidbodies.",
+			"how": "Pausing freezes the physics (an object mid-air hangs there) and resuming carries on. Starting over (it asks first once there's a tower) and leaving the tower free every rigid body: afterwards only the new object on the pad exists, or none at all.",
+			"tests": ["test_tower.gd::test_t04_pause_and_restart_clean_up", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["a fresh tower: only the object on the pad"]},
+		{"id": "T05", "text": "Record uses actual stable height.",
+			"how": "The height is taken only when a throw has settled, from the top of the highest object resting on the tower; an object at the peak of its flight never counts. The record saved is that settled height, in whole centimetres, and a lower tower never lowers it.",
+			"tests": ["test_tower.gd::test_t05_the_record_is_the_stable_height", "test_tower.gd::test_records_unlocks_and_repair"],
+			"bot": ["the height doesn't count mid-air (T05)", "the settled height counts", "a record height is saved"]},
+		{"id": "T06", "text": "Short haptic can be disabled.",
+			"how": "Slips give a short haptic through the kit, which skips it when vibration is off in the settings (checked by calling it with the setting off and on); nothing in the game vibrates directly.",
+			"tests": ["test_tower.gd::test_t06_vibration_can_be_switched_off", "test_kit.gd::test_vibration_switch"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY goes straight into a tower; a hint shows pulling back from the object on the pad.", "bot": ["the first tower is guided", "an object waits on the pad"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification; the physics pauses with the game. A real call needs a device.", "bot": ["the pause menu"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the pause menu"]},
+		{"case": "Rapid double tapping", "how": "Offers and Done are disabled while a throw settles; a finished tower is recorded once (by its run id).", "tests": ["test_tower.gd::test_t02_a_new_object_only_after_settling", "test_tower.gd::test_records_unlocks_and_repair"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A pull is clamped to the strongest throw however far the finger goes; a pull that's too short throws nothing.", "tests": ["test_tower.gd::test_t01_flick_strength_is_the_same_on_every_screen"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet; the arena always shows the same width of the world.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "Physics runs at a fixed 60 steps a second whatever the frame rate; the settle judge counts physics time.", "tests": ["test_tower.gd::test_t02_settle_judge"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission. Postcards stay in the app's own storage.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_tower.gd::test_records_unlocks_and_repair"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "The same tower recorded twice changes nothing; a record only goes up.", "tests": ["test_tower.gd::test_records_unlocks_and_repair"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 14 wild throws in random directions and strengths with real physics: nothing goes non-finite and the arena keeps working.", "tests": ["test_tower.gd::test_physics_stress"]},
+		{"case": "Scoring, slips and packs", "how": "Points for height, new kinds, bullseyes and combos; a collapse at two slips in one throw, the end at three; packs open at 150 cm and 300 cm, skies at 200 cm and 400 cm; the same seed deals the same offers.", "tests": ["test_tower.gd::test_scoring_slips_and_collapse", "test_tower.gd::test_records_unlocks_and_repair"], "bot": ["a postcard of the record", "casual mode switched on"]}
+	],
+	"not_tested": [
+		"Play by real people on a physical phone.",
+		"Physics on other phone CPUs (it is deterministic per machine, not guaranteed across machines).",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

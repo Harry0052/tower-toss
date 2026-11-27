@@ -1,0 +1,60 @@
+{
+	"_comment": "Tower Toss objects. World units are centimetres (the arena is 720 wide; the platform 300). Shapes: box {w,h}, circle {r}, capsule {r,h} (h = full height), poly {points} (convex, centred). mass in kg-ish units, friction 0..1, bounce 0..1. Packs open at a best tower height (cm) in the pack before.",
+	"tuning": {
+		"world_w": 720.0,
+		"view_w": 540.0,
+		"view_x": 300.0,
+		"platform_w": 300.0,
+		"gravity": 980.0,
+		"max_drag": 240.0,
+		"speed_per_drag": 4.4,
+		"min_drag": 24.0,
+		"settle_speed": 6.0,
+		"settle_spin": 0.25,
+		"settle_hold": 0.5,
+		"settle_min": 0.8,
+		"settle_window": 4.0,
+		"drop_margin": 30.0,
+		"slips": 3,
+		"collapse_drops": 2,
+		"precise_x": 45.0,
+		"nudge_speed": 70.0
+	},
+	"packs": [
+		{"id": "kitchen", "name": "Kitchen", "opens_at": 0, "objects": [
+			{"id": "toaster", "name": "Toaster", "shape": "box", "w": 70, "h": 52, "mass": 3.0, "friction": 0.8, "bounce": 0.0, "color": "C8CED6"},
+			{"id": "mug", "name": "Mug", "shape": "box", "w": 44, "h": 52, "mass": 1.0, "friction": 0.7, "bounce": 0.0, "color": "E97C68"},
+			{"id": "cheese", "name": "Cheese wedge", "shape": "poly", "points": [[-38, 22], [38, 22], [38, -22]], "mass": 1.2, "friction": 0.9, "bounce": 0.0, "color": "F2CC5B"},
+			{"id": "loaf", "name": "Loaf", "shape": "capsule", "r": 24, "h": 96, "rotated": true, "mass": 1.5, "friction": 0.9, "bounce": 0.0, "color": "D69A55"},
+			{"id": "soap", "name": "Soap", "shape": "box", "w": 54, "h": 24, "mass": 0.5, "friction": 0.06, "bounce": 0.0, "color": "B9E4E0"},
+			{"id": "washer", "name": "Washing machine", "shape": "box", "w": 110, "h": 118, "mass": 9.0, "friction": 0.8, "bounce": 0.0, "color": "F4F6F8"},
+			{"id": "duck", "name": "Rubber duck", "shape": "circle", "r": 24, "mass": 0.4, "friction": 1.0, "bounce": 0.35, "color": "F7D046"},
+			{"id": "pan", "name": "Frying pan", "shape": "box", "w": 104, "h": 16, "mass": 1.8, "friction": 0.6, "bounce": 0.0, "color": "4B5C71"}
+		]},
+		{"id": "toybox", "name": "Toybox", "opens_at": 150, "objects": [
+			{"id": "block", "name": "Toy block", "shape": "box", "w": 52, "h": 52, "mass": 1.0, "friction": 0.8, "bounce": 0.0, "color": "7FB8E0"},
+			{"id": "ball", "name": "Bouncy ball", "shape": "circle", "r": 26, "mass": 0.6, "friction": 0.8, "bounce": 0.55, "color": "E97C68"},
+			{"id": "teddy", "name": "Teddy", "shape": "capsule", "r": 28, "h": 90, "mass": 1.2, "friction": 1.0, "bounce": 0.0, "color": "B98A5E"},
+			{"id": "robot", "name": "Robot", "shape": "box", "w": 56, "h": 76, "mass": 2.5, "friction": 0.6, "bounce": 0.0, "color": "A9B8C6"},
+			{"id": "train", "name": "Train car", "shape": "box", "w": 96, "h": 40, "mass": 2.0, "friction": 0.7, "bounce": 0.0, "color": "4FB79A"},
+			{"id": "drum", "name": "Drum", "shape": "box", "w": 64, "h": 50, "mass": 1.4, "friction": 0.8, "bounce": 0.1, "color": "E7B96D"},
+			{"id": "pyramid", "name": "Toy pyramid", "shape": "poly", "points": [[-36, 30], [36, 30], [0, -34]], "mass": 1.3, "friction": 0.9, "bounce": 0.0, "color": "B07CD8"},
+			{"id": "marble_box", "name": "Marble tin", "shape": "box", "w": 80, "h": 30, "mass": 2.2, "friction": 0.15, "bounce": 0.0, "color": "8FA9BC"}
+		]},
+		{"id": "garden", "name": "Garden shed", "opens_at": 300, "objects": [
+			{"id": "pot", "name": "Flowerpot", "shape": "poly", "points": [[-30, -28], [30, -28], [22, 28], [-22, 28]], "mass": 1.6, "friction": 0.9, "bounce": 0.0, "color": "D9774F"},
+			{"id": "brick", "name": "Brick", "shape": "box", "w": 72, "h": 30, "mass": 3.0, "friction": 1.0, "bounce": 0.0, "color": "B5523F"},
+			{"id": "gnome", "name": "Garden gnome", "shape": "poly", "points": [[-26, 40], [26, 40], [10, -44], [-10, -44]], "mass": 1.8, "friction": 0.8, "bounce": 0.0, "color": "E97C68"},
+			{"id": "pumpkin", "name": "Pumpkin", "shape": "circle", "r": 34, "mass": 2.4, "friction": 0.9, "bounce": 0.05, "color": "F09A3E"},
+			{"id": "can", "name": "Watering can", "shape": "box", "w": 76, "h": 54, "mass": 1.5, "friction": 0.7, "bounce": 0.0, "color": "6FA8C9"},
+			{"id": "crate", "name": "Seed crate", "shape": "box", "w": 90, "h": 48, "mass": 2.0, "friction": 0.9, "bounce": 0.0, "color": "C9A06A"},
+			{"id": "sled", "name": "Sled", "shape": "box", "w": 120, "h": 18, "mass": 2.6, "friction": 0.05, "bounce": 0.0, "color": "4B5C71"},
+			{"id": "bucket", "name": "Bucket", "shape": "poly", "points": [[-30, -30], [30, -30], [24, 30], [-24, 30]], "mass": 1.4, "friction": 0.7, "bounce": 0.0, "color": "9FB3C4"}
+		]}
+	],
+	"backgrounds": [
+		{"id": "day", "name": "Day", "opens_at": 0, "sky": "BFE0EE", "far": "9FB9CC", "near": "7C93A8"},
+		{"id": "sunset", "name": "Sunset", "opens_at": 200, "sky": "F4C49A", "far": "C98C8F", "near": "8C6C86"},
+		{"id": "night", "name": "Night", "opens_at": 400, "sky": "33435C", "far": "4B5C71", "near": "2B3A50"}
+	]
+}
