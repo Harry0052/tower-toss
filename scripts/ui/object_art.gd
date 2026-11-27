@@ -12,6 +12,17 @@ static func fit_size(font: Font, text: String, width: float, want: int) -> int:
 	return fs
 
 
+## The area the drawing covers, decorations included (the pan's handle sticks out).
+static func extent(o: Dictionary) -> Rect2:
+	var pts := Shapes.outline(o)
+	var r := Rect2(pts[0], Vector2.ZERO)
+	for p in pts:
+		r = r.expand(p)
+	if str(o.get("id", "")) == "pan":
+		r = r.expand(Vector2(92, 0))
+	return r
+
+
 static func draw(ci: CanvasItem, o: Dictionary, at: Vector2 = Vector2.ZERO, scale: float = 1.0, rot: float = 0.0) -> void:
 	ci.draw_set_transform(at, rot, Vector2(scale, scale))
 	var pts := Shapes.outline(o)

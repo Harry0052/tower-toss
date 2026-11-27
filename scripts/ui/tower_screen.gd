@@ -43,8 +43,10 @@ class Card extends Button:
 			Draw.rounded_outline(self, r.grow(-1), Pal.STEEL, 14.0, 3.0)
 		if o.is_empty():
 			return
-		var rad := Shapes.radius(o)
-		ObjectArt.draw(self, o, Vector2(size.y * 0.55, size.y * 0.5), minf(1.0, size.y * 0.36 / rad))
+		# fit the whole drawing (handles too) into the square on the left
+		var ext := ObjectArt.extent(o)
+		var k := minf(1.0, minf(size.y * 0.8 / maxf(ext.size.x, 1.0), size.y * 0.72 / maxf(ext.size.y, 1.0)))
+		ObjectArt.draw(self, o, Vector2(size.y * 0.55, size.y * 0.5) - ext.get_center() * k, k)
 		if UI.font_bold != null:
 			var room := size.x - size.y * 1.1
 			var nm := str(o["name"])
