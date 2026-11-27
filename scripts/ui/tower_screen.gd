@@ -47,8 +47,20 @@ class Card extends Button:
 		ObjectArt.draw(self, o, Vector2(size.y * 0.55, size.y * 0.5), minf(1.0, size.y * 0.36 / rad))
 		if UI.font_bold != null:
 			var room := size.x - size.y * 1.1
-			var fs := ObjectArt.fit_size(UI.font_bold, str(o["name"]), room, 16)
-			draw_string(UI.font_bold, Vector2(size.y * 1.05, size.y * 0.5 + 6), str(o["name"]), HORIZONTAL_ALIGNMENT_LEFT, room, fs, Pal.INK)
+			var nm := str(o["name"])
+			var fs := ObjectArt.fit_size(UI.font_bold, nm, room, 16)
+			var words := nm.split(" ")
+			if fs < 15 and words.size() > 1:
+				# a long name goes on two lines rather than shrinking or being cut off
+				var half := words.size() / 2
+				var l1 := " ".join(words.slice(0, half))
+				var l2 := " ".join(words.slice(half))
+				var longest := l1 if UI.font_bold.get_string_size(l1, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > UI.font_bold.get_string_size(l2, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x else l2
+				fs = ObjectArt.fit_size(UI.font_bold, longest, room, 16)
+				draw_string(UI.font_bold, Vector2(size.y * 1.05, size.y * 0.5 - 4), l1, HORIZONTAL_ALIGNMENT_LEFT, room, fs, Pal.INK)
+				draw_string(UI.font_bold, Vector2(size.y * 1.05, size.y * 0.5 + fs + 0.0), l2, HORIZONTAL_ALIGNMENT_LEFT, room, fs, Pal.INK)
+			else:
+				draw_string(UI.font_bold, Vector2(size.y * 1.05, size.y * 0.5 + 6), nm, HORIZONTAL_ALIGNMENT_LEFT, room, fs, Pal.INK)
 
 
 class Slips extends Control:
