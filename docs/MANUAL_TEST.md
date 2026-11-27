@@ -23,7 +23,7 @@ real hardware before publishing. Mark each line PASS / FAIL and note the device.
 ## Records and progress
 
 - [ ] The height shown is the settled height; a record saves a postcard that looks like the tower.
-- [ ] Packs open at 150 cm and 300 cm; skies at 200 cm and 400 cm.
+- [ ] Packs open at 150 cm and 180 cm; skies at 200 cm and 400 cm.
 - [ ] The collection and postcards make sense.
 
 ## Interruptions

@@ -45,7 +45,7 @@
 		{"case": "Launch on small screen", "bot_label": "360x640"},
 		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
 		{"case": "Random stress", "how": "Extra to the blueprint's list: 14 wild throws in random directions and strengths with real physics: nothing goes non-finite and the arena keeps working.", "tests": ["test_tower.gd::test_physics_stress"]},
-		{"case": "Scoring, slips and packs", "how": "Points for height, new kinds, bullseyes and combos; a collapse at two slips in one throw, the end at three; packs open at 150 cm and 300 cm, skies at 200 cm and 400 cm; the same seed deals the same offers.", "tests": ["test_tower.gd::test_scoring_slips_and_collapse", "test_tower.gd::test_records_unlocks_and_repair"], "bot": ["a postcard of the record", "casual mode switched on"]}
+		{"case": "Scoring, slips and packs", "how": "Points for height, new kinds, bullseyes and combos; a collapse at two slips in one throw, the end at three; packs open at 150 cm and 180 cm, skies at 200 cm and 400 cm; the same seed deals the same offers.", "tests": ["test_tower.gd::test_scoring_slips_and_collapse", "test_tower.gd::test_records_unlocks_and_repair"], "bot": ["a postcard of the record", "casual mode switched on"]}
 	],
 	"not_tested": [
 		"Play by real people on a physical phone.",

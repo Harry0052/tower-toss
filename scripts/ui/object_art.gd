@@ -82,8 +82,8 @@ static func draw(ci: CanvasItem, o: Dictionary, at: Vector2 = Vector2.ZERO, scal
 				ci.draw_line(Vector2(-32 + i * 16, -25), Vector2(-24 + i * 16, 25), edge, 2.0, true)
 			ci.draw_rect(Rect2(-32, -25, 64, 8), Color("F4F6F8"))
 		"pyramid":
-			ci.draw_line(Vector2(-18, 0), Vector2(18, 0), col.lightened(0.3), 4.0)
-			ci.draw_line(Vector2(-27, 16), Vector2(27, 16), col.lightened(0.3), 4.0)
+			ci.draw_line(Vector2(-22, -10), Vector2(22, -10), col.lightened(0.3), 4.0)
+			ci.draw_line(Vector2(-30, 10), Vector2(30, 10), col.lightened(0.3), 4.0)
 		"marble_box":
 			for i in 4:
 				ci.draw_circle(Vector2(-24 + i * 16, 0), 6.0, [Color("E97C68"), Color("7FD8B0"), Color("F7D046"), Color("7FB8E0")][i])

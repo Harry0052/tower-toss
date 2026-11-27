@@ -16,7 +16,7 @@ and from bullseye landings near the middle. Heavy things squash, round things
 roll, and soap and sleds are very slippery. Every record is saved as a
 postcard photo.
 
-Three packs (Kitchen, Toybox, Garden shed) open at 150 cm and 300 cm, and new
+Three packs (Kitchen, Toybox, Garden shed) open at 150 cm and 180 cm, and new
 skies open as your towers grow. Casual mode allows one small nudge after
 every throw.
 
@@ -76,7 +76,7 @@ Known issues are listed, with priorities, in [docs/BUGS.md](docs/BUGS.md).
   - 10 points for every new centimetre.
   - A bonus the first time each kind of object stays on, and for landing near the middle.
   - A combo for throws in a row that stay.
-- **Progress.** The Toybox pack opens at 150 cm, and the Garden shed at 300 cm. Sunset and night skies open at 200 cm and 400 cm. Every record is saved as a postcard.
+- **Progress.** The Toybox pack opens at 150 cm, and the Garden shed at 180 cm. Sunset and night skies open at 200 cm and 400 cm. Every record is saved as a postcard.
 - **Settings:**
   - music and sound volumes;
   - vibration;
